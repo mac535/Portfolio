@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Alex Chakola - Student</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Font: DM Sans (matches the screenshot's clean look) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=dm+sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <!-- 
+      NOTE: We are no longer using Phosphor Icons, since you provided your own.
+      <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    -->
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-beige': '#F7F3EF', // Approximate background from screenshot
+                        'brand-blue': '#0066FF',  // Approximate blue from buttons
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #F7F3EF; /* Using hex to ensure it loads first */
+        }
+    </style>
+</head>
+<body class="bg-brand-beige text-gray-900 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-brand-beige sticky top-0 z-50 p-6 shadow-sm">
+        <nav class="container mx-auto max-w-5xl flex justify-between items-center">
+            <!-- Brand Name -->
+            <div classa="flex items-center space-x-2">
+                <a href="#home" class="flex items-center space-x-2">
+                    <span class="block w-5 h-5 bg-brand-blue rounded-sm"></span>
+                    <div>
+                        <span class="text-base font-bold tracking-widest text-black no-underline">
+                            MARIA ALEX CHAKOLA
+                        </span>
+                        <span class="text-xs tracking-widest text-gray-600"> / STUDENT</span>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-black" aria-label="Toggle menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex flex-row items-center space-x-8" id="nav-links-desktop">
+                <a href="#about" class="text-xs tracking-widest font-medium text-gray-600 hover:text-brand-blue">ABOUT ME</a>
+                <a href="#resume" class="text-xs tracking-widest font-medium text-gray-600 hover:text-brand-blue">RESUME</a>
+                <a href="#projects" class="text-xs tracking-widest font-medium text-gray-600 hover:text-brand-blue">PROJECTS</a>
+                <a href="#contact" class="text-xs tracking-widest font-medium text-gray-600 hover:text-brand-blue">CONTACT</a>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu (Toggled by JS) -->
+        <div id="mobile-menu" class="w-full md:hidden hidden mt-4 flex flex-col items-center space-y-4 bg-white py-4 shadow-lg absolute top-full left-0">
+            <a href="#about" class="text-lg tracking-widest font-medium text-black hover:text-brand-blue">ABOUT ME</a>
+            <a href="#resume" class="text-lg tracking-widest font-medium text-black hover:text-brand-blue">RESUME</a>
+            <a href="#projects" class="text-lg tracking-widest font-medium text-black hover:text-brand-blue">PROJECTS</a>
+            <a href="#contact" class="text-lg tracking-widest font-medium text-black hover:text-brand-blue">CONTACT</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl p-6 space-y-12 md:space-y-20">
+
+        <!-- Home / Hero Section Card -->
+        <section id="home" class="bg-white rounded-lg shadow-md p-6 md:p-10 text-center flex flex-col items-center mt-4 md:mt-10">
+            <!-- 
+              !!! YOUR PHOTO IS LINKED HERE !!!
+            -->
+            <img 
+                src="maria-portfolio.jpg" 
+                alt="Portrait of Maria Alex Chakola" 
+                class="w-36 h-36 rounded-full border-4 border-white shadow-lg -mt-20 md:-mt-24 mb-4 object-cover"
+                onerror="this.src='https://placehold.co/150x150/e2e8f0/333?text=Image+Not+Found&font=sans'"
+            >
+            
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">MARIA ALEX CHAKOLA</h1>
+            <div class="w-16 h-1 bg-brand-blue rounded-full mb-6"></div>
+            
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 w-full max-w-sm mb-8">
+                <a href="#resume" class="w-full inline-block bg-brand-blue text-white text-sm tracking-widest font-medium py-3 px-8 transition-all duration-300 rounded-full shadow-lg hover:bg-blue-700">
+                    RESUME
+                </a>
+                <a href="#projects" class="w-full inline-block bg-white text-brand-blue text-sm tracking-widest font-medium py-3 px-8 border border-brand-blue transition-all duration-300 rounded-full hover:bg-blue-50">
+                    PROJECTS
+                </a>
+            </div>
+            
+            <!-- 
+              !!! SOCIAL ICONS UPDATED HERE !!!
+            -->
+            <div class="flex justify-center space-x-6">
+                <a href="https://github.com/mac535" title="GitHub" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                    <img src="github.png" alt="GitHub" class="w-8 h-8">
+                </a>
+                <a href="https://www.linkedin.com/in/maria-alex-chakola-090005292/" title="LinkedIn" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                    <img src="linkedin.png" alt="LinkedIn" class="w-8 h-8">
+                </a>
+                <a href="https://www.instagram.com/maria_alx_chakola/" title="Instagram" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                    <img src="instagram.jpg" alt="Instagram" class="w-8 h-8">
+                </a>
+            </div>
+        </section>
+
+        <!-- "Hello" / About Me Section -->
+        <section id="about" class="px-4">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Hello</h2>
+            <h3 class="text-xl md:text-2xl font-light text-gray-700 mb-6">Here's who I am & what I do</h3>
+            <p class="text-base md:text-lg text-gray-800 leading-relaxed max-w-3xl">
+                I'm Maria Alex Chakola, an Information Technology student at CUSAT who loves bringing ideas to life through code. I enjoy building things that are not just functional, but meaningful — from smart tools to creative applications. Every project I work on teaches me something new about people, design, and technology, and that constant learning is what keeps me inspired to grow as a developer.
+            </p>
+        </section>
+
+
+        <!-- Resume Section (Now includes Experience, Education, and Skills) -->
+        <section id="resume" class="px-4">
+            <div class="flex items-center space-x-3 mb-4">
+                <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                <h2 class="text-3xl md:text-4xl font-bold">Resume</h2>
+            </div>
+            
+            <!-- Experience Sub-section -->
+            <h3 class="text-2xl md:text-3xl font-light text-gray-700 mb-6">Experience</h3>
+            
+            <!-- 
+              !!! YOUR CV IS LINKED HERE !!!
+            -->
+            <a href="Resume.docx" class="inline-block bg-brand-blue text-white text-sm tracking-widest font-medium py-3 px-8 transition-all duration-300 rounded-full shadow-lg hover:bg-blue-700 mb-10">
+                DOWNLOAD CV
+            </a>
+
+            <!-- Experience Cards -->
+            <div class="space-y-8 mb-16">
+                <!-- Card 1: TEDxCUSAT -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">Aug 2024–Present</p>
+                            <h4 class="text-xl font-bold mb-1">Sponsorship Team</h4>
+                            <p class="text-lg text-gray-700 mb-1">TEDxCUSAT</p>
+                            <p class="text-lg text-gray-700">CUSAT</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                As a member of the TEDx Sponsorship Team, I played an active role in building partnerships and securing sponsorships through strategic pitching and collaboration. What began as a learning experience in sales strategies and outreach quickly evolved into a deeper understanding of relationship management, value alignment, and the business side of large-scale events. Over time, I contributed to developing more refined strategies, strengthening sponsor trust and significantly enhanced the event's reach and viability — while also shaping my own confidence in negotiation and professional networking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: SEDS CUSAT -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                   <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">May 2024–Present</p>
+                            <h4 class="text-xl font-bold mb-1">Tech Team</h4>
+                            <p class="text-lg text-gray-700 mb-1">SEDS CUSAT</p>
+                            <p class="text-lg text-gray-700">CUSAT</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                As a member of the SEDS Tech Team, I contributed to the development and optimization of technical systems that supported various space and innovation initiatives. The role enhanced my problem-solving, collaboration, and technical design skills, while giving me valuable exposure to real-world applications of engineering and technology.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Keltron -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                   <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">May 2024–Jun 2024</p>
+                            <h4 class="text-xl font-bold mb-1">Intern</h4>
+                            <p class="text-lg text-gray-700 mb-1">Keltron</p>
+                            <p class="text-lg text-gray-700">Kochi</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                During my internship at Keltron, I developed a productivity-focused To-Do List application using Flutter and Dart. The experience strengthened my understanding of software development workflows, UI design principles, and agile teamwork in a professional environment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Rextech Studios -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                   <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">May 2025–Jun 2025</p>
+                            <h4 class="text-xl font-bold mb-1">Intern</h4>
+                            <p class="text-lg text-gray-700 mb-1">Rextech Studios</p>
+                            <p class="text-lg text-gray-700">InfoPark, Kochi</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                At Rextech Studios, I worked on game development while actively learning the craft, exploring UI/UX design and experimenting with intro animations. Collaborating with a multidisciplinary team strengthened my coding, problem-solving, and creative skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Horizon CUSAT -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                   <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">Mar 2025–July 2025</p>
+                            <h4 class="text-xl font-bold mb-1">Intern</h4>
+                            <p class="text-lg text-gray-700 mb-1">Horizon</p>
+                            <p class="text-lg text-gray-700">CUSAT</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                As part of the Horizon team, I worked on robotics, focusing on mapping and sensor data integration. I gained hands-on experience with ROS2 Humble, ZED2 cameras, LiDAR, rotary encoders, and robotic arms, learning how to process sensor data accurately and mitigate errors to ensure precise navigation and operation of autonomous systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Sub-section -->
+            <h3 class="text-2xl md:text-3xl font-light text-gray-700 mb-10">Education</h3>
+            <div class="space-y-8 mb-16">
+                <!-- Card 1: CUSAT -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">Aug 2023–Present</p>
+                            <h4 class="text-xl font-bold mb-1">Cochin University of Science and Technology</h4>
+                            <p class="text-lg text-gray-700 mb-1">Bachelor of Technology</p>
+                            <p class="text-lg text-gray-700 mb-1">Information 2027</p>
+                            <p class="text-lg text-gray-700">Kochi</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                College has been an invaluable journey, helping me not just gain academic knowledge but also practical skills and real-world experiences. Through participation in clubs, workshops, and tech projects, I developed leadership, teamwork, and communication abilities. Exploring diverse fields like technology, entrepreneurship, and creative problem-solving, while broadening my perspective, taught me responsibility and resilience, to contribute effectively in professional and collaborative environments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Hari Sri -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="md:grid md:grid-cols-3 md:gap-8">
+                        <div class="md:col-span-1 mb-4 md:mb-0">
+                            <p class="text-brand-blue font-semibold text-sm mb-2">2011–2023</p>
+                            <h4 class="text-xl font-bold mb-1">Hari Sri Vidya Nidhi School</h4>
+                            <p class="text-lg text-gray-700 mb-1">Higher Secondary</p>
+                            <p class="text-lg text-gray-700">Thrissur</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <p class="text-base text-gray-800 leading-relaxed">
+                                During school, I actively participated in extracurricular activities and served as Junior Prefect, which taught me leadership, teamwork, and responsibility. The training and guidance I received helped me develop confidence, discipline, and communication skills, while involvement in various events allowed me to explore my interests and contribute meaningfully to school life.
+                            </D>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skillset Sub-section -->
+            <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                <h3 class="text-2xl md:text-3xl font-light text-gray-700 mb-8">Professional Skillset</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Languages: Java, C, C++, Python, Dart, HTML, CSS</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Database: SQL, MongoDB</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Web Development: HTML, CSS, Node.js, Express.js</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>App Development: Flutter, Dart</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Tools & Platforms: Git, Arduino, Tinkercad, Dart, P, MySQL</p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl md:text-3xl font-light text-gray-700 mt-12 mb-8">Soft Skills</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Strong Problem-Solving Ability</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Effective Communication</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Effective Communication</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Fast Learner with Adaptability</p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl md:text-3xl font-light text-gray-700 mt-12 mb-8">Languages</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>English</p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="block w-2 h-2 bg-brand-blue rounded-sm mr-3 flex-shrink-0"></span>
+                        <p>Malayalam(Native)</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="px-4">
+             <div class="flex items-center space-x-3 mb-4">
+                <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                <h2 class="text-3xl md:text-4xl font-bold">Projects</h2>
+            </div>
+            <p class="text-base md:text-lg text-gray-800 leading-relaxed max-w-3xl mb-10">
+                I have developed a range of projects spanning web, mobile, and software applications, each enhancing my coding, problem-solving, and design skills. From e-voting systems and stock prediction apps to class attendance trackers and interactive tools, these projects enabled me to apply theoretical knowledge in practical scenarios and gain hands-on experience in full-stack development, user experience design, and collaborative teamwork.
+            </p>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1: E-vote -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">E-vote</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        As a team, we built a secure and decentralized e-voting system using JSP, Java, and blockchain, and it won first place. The project strengthened my skills in web development, database management, and creating user-friendly interfaces while tackling real-world digital voting challenges.
+                    </p>
+                </div>
+                
+                <!-- Project 2: Tic Tac Toe -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">Tic Tac Toe</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        I created a Tic Tac Toe game for fun to explore how game logic and user interaction are implemented. This project helped me understand programming fundamentals, game mechanics, and basic interface design in a hands-on way.
+                    </p>
+                </div>
+
+                <!-- Project 3: Stock Prediction -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">Stock Prediction</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        I developed a stock prediction app using Python, Pandas, and machine learning libraries, with Streamlit for the user interface. The project enhanced my skills in data analysis, ML model implementation, and creating interactive, user-friendly applications for practical decision-making.
+                    </p>
+                </div>
+
+                <!-- Project 4: Pomodoro Timer -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">Pomodoro Timer</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        I created a Pomodoro Timer just for fun to explore productivity app development and time management tools. This project helped me practice application design, user interface creation, and hands-on coding in a practical context.
+                    </p>
+                </div>
+
+                <!-- Project 5: Dr.Pashupathy(Chatbot) -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">Dr.Pashupathy(Chatbot)</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        Along with my teammates, I developed a project for TinkerHack, applying innovative solutions and technical skills to tackle real-world problems. The experience enhanced my collaboration, problem-solving, and hands-on development skills in a competitive hackathon environment.
+                    </p>
+                </div>
+
+                <!-- Project 6: MovieBuffs -->
+                <div class="bg-white rounded-lg shadow p-6 md:p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="block w-3 h-3 bg-brand-blue rounded-sm"></span>
+                        <h3 class="text-xl font-bold text-brand-blue">MovieBuffs</h3>
+                    </div>
+                    <p class="text-base text-gray-800 leading-relaxed">
+                        Along with my teammates, I developed MovieBuffs, a mini project using React, to explore dynamic web applications and interactive user interfaces. The project strengthened our skills in frontend development, component-based architecture, and creating responsive, user-friendly experiences.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-10 mt-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 text-center">
+            
+            <div class="flex flex-col md:flex-row justify-center md:space-x-16 space-y-8 md:space-y-0 mb-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-2">Call</h4>
+                    <a href="tel:+918078907618" class="text-base text-gray-700 hover:text-black">+91 8078907618</a>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-2">Write</h4>
+                    <a href="mailto:mariaalexchakola@gmail.com" class="text-base text-gray-700 hover:text-black">mariaalexchakola@gmail.com</a>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-2">Follow</h4>
+                    <!-- 
+                      !!! SOCIAL ICONS UPDATED HERE (IN FOOTER) !!!
+                    -->
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://github.com/mac535" title="GitHub" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                             <img src="github.png" alt="GitHub" class="w-7 h-7">
+                        </a>
+                        <a href="https://www.linkedin.com/in/maria-alex-chakola-090005292/" title="LinkedIn" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                            <img src="linkedin.png" alt="LinkedIn" class="w-7 h-7">
+                        </a>
+                        <a href="https://www.instagram.com/maria_alx_chakola/" title="Instagram" class="text-gray-600 hover:opacity-75" target="_blank" rel="noopener noreferrer">
+                           <img src="instagram.jpg" alt="Instagram" class="w-7 h-7">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600 mt-10">
+                © 2025 by Maria Alex Chakola.
+            </p>
+        </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuButton && mobileMenu) {
+                // Toggle menu on button click
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Close menu when a link inside it is clicked
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
